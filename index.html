@@ -1,0 +1,784 @@
+<eid html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية الخليج - Gulf College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        /* ========== الشريط العلوي الأزرق ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #1e5799 0%, #2989d8 50%, #207cca 100%);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-bar-right a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-bar-left a {
+            color: white;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .top-bar-left a:hover {
+            opacity: 0.8;
+        }
+
+        /* ========== شريط التنقل الرئيسي ========== */
+        .main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .logo-text {
+            color: #1e5799;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-item > a {
+            color: #333;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+
+        .nav-item > a:hover {
+            color: #1e5799;
+            background: #f0f7ff;
+        }
+
+        .nav-item .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            min-width: 250px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown a {
+            color: #333;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .dropdown a:hover {
+            background: #f0f7ff;
+            color: #1e5799;
+            padding-right: 25px;
+        }
+
+        .dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        /* ========== المحتوى الرئيسي ========== */
+        .hero-section {
+            background: white;
+            padding: 60px 20px;
+            margin: 20px auto;
+            max-width: 1400px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .hero-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 400px;
+        }
+
+        .hero-title {
+            color: #1e5799;
+            font-size: 42px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .hero-title span {
+            background: linear-gradient(90deg, #1e5799, #2989d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            color: #555;
+            line-height: 2;
+            font-size: 17px;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .register-btn {
+            background: linear-gradient(90deg, #1e5799 0%, #2989d8 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(30, 87, 153, 0.3);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(30, 87, 153, 0.4);
+        }
+
+        .hero-media {
+            flex: 1;
+            min-width: 400px;
+            position: relative;
+        }
+
+        .hero-media img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+            background: rgba(30, 87, 153, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 4px solid white;
+        }
+
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(30, 87, 153, 1);
+        }
+
+        .play-button::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 30px solid white;
+            border-top: 18px solid transparent;
+            border-bottom: 18px solid transparent;
+            margin-left: 8px;
+        }
+
+        /* ========== قسم البرامج ========== */
+        .programs-section {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .program-card {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid #1e5799;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .program-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e5799, #2989d8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: white;
+        }
+
+        .program-title {
+            color: #1e5799;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .program-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .program-link {
+            color: #1e5799;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s;
+        }
+
+        .program-link:hover {
+            gap: 12px;
+        }
+
+        /* ========== قسم عن الكلية ========== */
+        .about-section {
+            background: white;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 60px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #555;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #1e5799, #2989d8);
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #e9ecef;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-title {
+            color: #1e5799;
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e5799, #2989d8);
+            border-radius: 2px;
+        }
+
+        .about-text {
+            color: #555;
+            line-height: 2;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        /* ========== الفوتر ========== */
+        .footer {
+            background: linear-gradient(135deg, #1e5799 0%, #2989d8 100%);
+            color: white;
+            padding: 50px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: white;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            padding-right: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .accreditation {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .accreditation img {
+            height: 60px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* ========== للتجاوب مع الجوال ========== */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+
+            .hero-text, .hero-media {
+                min-width: 100%;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar .container {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .section-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tab-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي الأزرق -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-right">
+                <a href="#"><i class="fas fa-map-marker-alt"></i> مقر الطالب</a>
+                <a href="#"><i class="fas fa-briefcase"></i> بوابة الخريجين</a>
+            </div>
+            <div class="top-bar-left">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fas fa-phone"></i> 920028505</a>
+                <a href="#"><i class="fas fa-globe"></i> العربية</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل الرئيسي -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="xc1.webp" alt="شعار كلية الخليج">
+                <div class="logo-text">
+                    كلية الخليج
+                    <span>Gulf College</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="#"><i class="fas fa-building"></i> عن الكلية <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#">رؤية الكلية</a>
+                        <a href="#">رسالة الكلية</a>
+                        <a href="#">أهداف الكلية</a>
+                        <a href="#">قيم الكلية</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#"><i class="fas fa-graduation-cap"></i> القبول <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#">شروط القبول</a>
+                        <a href="#">رسوم الدراسة</a>
+                        <a href="#">التسجيل</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#"><i class="fas fa-book"></i> البرامج الأكاديمية <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#">برامج الدبلوم</a>
+                        <a href="#">برامج البكالوريوس</a>
+                        <a href="#">الدراسات العليا</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#"><i class="fas fa-laptop"></i> الخدمات الإلكترونية <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#">البوابة الإلكترونية</a>
+                        <a href="#">نظام التعلم</a>
+                        <a href="#">البريد الإلكتروني</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#"><i class="fas fa-flask"></i> البحث العلمي <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#">المجلات العلمية</a>
+                        <a href="#">المؤتمرات</a>
+                        <a href="#">الأبحاث</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="#"><i class="fas fa-university"></i> الهيئات <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#">مجلس الكلية</a>
+                        <a href="#">اللجان الأكاديمية</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span>كلية الخليج</span>
+                </h1>
+                <p class="hero-description">
+                    تأسست كلية الخليج في شهر سبتمبر من العام الميلادي 2016 في مدينة ظفار/صلالة في شمال شرق المملكة العربية السعودية.
+                    <br><br>
+                    تقدم درجة البكالوريوس في خمس برامج في مجالات متعددة تقنية المعلومات.
+                </p>
+                <a href="#" class="register-btn">
+                    سجل الآن <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+            <div class="hero-media">
+                <img src="myimage.jpg.webp" alt="صورة الكلية">
+                <div class="play-button"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم البرامج -->
+    <section class="programs-section">
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="program-title">برامج الدبلوم</h3>
+                <p class="program-description">
+                    تقدم كلية الخليج العديد من برامج الدبلوم المتميزة في مختلف التخصصات التقنية والإدارية.
+                </p>
+                <a href="#" class="program-link">
+                    المزيد <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon">
+                    <i class="fas fa-book-reader"></i>
+                </div>
+                <h3 class="program-title">برامج البكالوريوس</h3>
+                <p class="program-description">
+                    تقدم كلية الخليج العديد من برامج البكالوريوس المعتمدة في مجالات تقنية المعلومات والإدارة.
+                </p>
+                <a href="#" class="program-link">
+                    المزيد <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3 class="program-title">الدراسات العليا</h3>
+                <p class="program-description">
+                    تقدم كلية الخليج برامج ماجستير القانون العام والقانون الخاص بشروط قبول متميزة.
+                </p>
+                <a href="#" class="program-link">
+                    المزيد <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن الكلية -->
+    <section class="about-section">
+        <div class="section-tabs">
+            <button class="tab-btn active">
+                <i class="fas fa-building"></i> عن الكلية
+            </button>
+            <button class="tab-btn">
+                <i class="fas fa-eye"></i> رؤية الكلية
+            </button>
+            <button class="tab-btn">
+                <i class="fas fa-comment-dots"></i> رسالة الكلية
+            </button>
+            <button class="tab-btn">
+                <i class="fas fa-bullseye"></i> أهداف الكلية
+            </button>
+            <button class="tab-btn">
+                <i class="fas fa-award"></i> قيم الكلية
+            </button>
+        </div>
+        <div class="about-content">
+            <h2 class="about-title">عن الكلية</h2>
+            <p class="about-text">
+                تأسست كلية الخليج في شهر سبتمبر من العام الميلادي 2016 في مدينة ظفار/صلالة في شمال شرق المملكة العربية السعودية.
+                تقدم كلية الخليج برامج أكاديمية متميزة في مجالات القانون وتقنية المعلومات وإدارة الأعمال والعلوم الإدارية والمجتمعية.
+                والتعليم وبرامجها معتمدة من وزارة الموارد البشرية والتنمية الاجتماعية.
+            </p>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-phone"></i> 920028505</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@gulf.edu.sa</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> المملكة العربية السعودية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#">البوابة الإلكترونية</a></li>
+                        <li><a href="#">نظام التعلم</a></li>
+                        <li><a href="#">التسجيل</a></li>
+                        <li><a href="#">القبول</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>البرامج</h3>
+                    <ul>
+                        <li><a href="#">برامج الدبلوم</a></li>
+                        <li><a href="#">برامج البكالوريوس</a></li>
+                        <li><a href="#">الدراسات العليا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>تابعنا</h3>
+                    <div class="top-bar-left" style="margin-top: 15px;">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>كلية الخليج © 2024 - جميع الحقوق محفوظة</p>
+                <div class="accreditation">
+                    <img src="https://via.placeholder.com/150x60" alt="اعتماد">
+                    <img src="https://via.placeholder.com/150x60" alt="اعتماد">
+                    <img src="https://via.placeholder.com/150x60" alt="اعتماد">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
